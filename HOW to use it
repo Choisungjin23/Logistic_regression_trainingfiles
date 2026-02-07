@@ -1,0 +1,73 @@
+change name to occ(underbar)dataset folder inside the name should be occl_edge_dataset.csv when you run the program
+in the terminal python3 program name
+
+train lr export.py is basic logistic regression training
+sweep thresholds.py to find the best threshold 
+
+get the learning done json file and hardcode the coefficients into PWP3D.hpp
+{
+    m.mean = {
+  2.8375857670196436f,
+    0.25521865642426916f,
+    4303.5943287037035f,
+    368.5109953703704f,
+    0.11877827807162096f,
+    1.4575699388601437f,
+    2.195371960843827f,
+    0.48468294923616295f,
+    0.180184267939492f,
+    0.3044986881459661f,
+    0.30458586547643385f,
+    0.25868707082258036f,
+   0.0458987849728045f
+    };
+
+    m.stdv = {
+       2.616941212289584f,
+    0.12412614676176195f,
+    1271.0517882877562f,
+    652.4055433046667f,
+    0.22984011887774028f,
+    0.4125525080701238f,
+    3.536676558377511f,
+    0.11804806115822998f,
+    0.2891251166346695f,
+    0.3033024952488473f,
+    0.3625522243941529f,
+    0.19140900309145603f,
+    0.43838784344275017f
+    };
+
+    m.coef = {
+        0.5302939632830707f,
+    0.01669528588072315f,
+    0.8281837352940669f,
+    4.1259986635889385f,
+    3.749094818668052f,
+    -0.2502404147101092f,
+    0.07374149851831018f,
+    -0.2284378494656255f,
+    0.13566318742774422f,
+    -0.2182163782210839f,
+    0.9346774868077011f,
+    1.596955444326829f,
+    0.07573157256551f
+    };
+
+    m.intercept = 1.2013511428153014f;
+
+
+    finally change the threshold in PWP3D.hpp to the best threshold found from sweep thresholds.py
+    //threshold
+bool ok = occl_lr_.valid() &&
+          OcclCandidateEdge(frame_cpu, mask_render_cpu, edge_cpu,
+                            fg_hist_ref_level1, bins_per_ch, 0.0015f,
+                            occl_lr_, 0.25f,,<<-----                             this is the thresholdto change
+                        
+                            occ_ml, dbg_ml, &best_p);
+
+# Example usage
+python3 merge_occl_csv.py \
+  --base occl_edge_dataset.csv \
+  --add  1.csv \
+  --out  occl_edge_dataset_merged.csv

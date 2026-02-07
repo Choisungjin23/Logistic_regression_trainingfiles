@@ -1,0 +1,85 @@
+
+[INFO] Loaded labeled rows: 4320
+[INFO] Feature columns:
+   f_penetration
+   f_edge_len_norm
+   f_region_area_A
+   f_region_area_B
+   f_area_ratio
+   f_aspect_A
+   f_aspect_B
+   f_far_ratio_A
+   f_far_ratio_B
+   f_far_diff
+   f_color_bad_A
+   f_color_bad_B
+   f_color_diff
+
+[INFO] Random split: train=3456, test=864
+[INFO] Train pos ratio=0.256, Test pos ratio=0.256
+[INFO] Training LR (random split)...
+
+=== Random split test (thr=0.500) ===
+              precision    recall  f1-score   support
+
+           0      0.966     0.977     0.971       643
+           1      0.930     0.900     0.915       221
+
+    accuracy                          0.957       864
+   macro avg      0.948     0.939     0.943       864
+weighted avg      0.957     0.957     0.957       864
+
+Confusion matrix:
+[[628  15]
+ [ 22 199]]
+ROC-AUC = 0.978
+
+[INFO] Block split: train=0..3455, test=3456..4319
+[INFO] Train pos ratio=0.283, Test pos ratio=0.148
+[INFO] Training LR (block split)...
+
+=== Block split test (thr=0.500) ===
+              precision    recall  f1-score   support
+
+           0      0.966     0.996     0.981       736
+           1      0.971     0.797     0.876       128
+
+    accuracy                          0.966       864
+   macro avg      0.969     0.896     0.928       864
+weighted avg      0.967     0.966     0.965       864
+
+Confusion matrix:
+[[733   3]
+ [ 26 102]]
+ROC-AUC = 0.994
+
+[DONE] Exported LR model to: learningdone/occl_lr_model.json
+[INFO] Next: run sweep_threshold_lr.py to choose your best threshold (e.g., FN vs FP goal).
+INFO] threshold sweep (pos=1=occlusion)
+thr   prec1  rec1   f1_1   FP  FN  TP  TN
+0.05  0.380  1.000  0.551  209   0 128 527
+0.10  0.573  0.984  0.724   94   2 126 642
+0.15  0.773  0.984  0.866   37   2 126 699
+0.20  0.856  0.977  0.912   21   3 125 715
+0.25  0.904  0.961  0.932   13   5 123 723
+0.30  0.922  0.930  0.926   10   9 119 726
+0.35  0.941  0.867  0.902    7  17 111 729
+0.40  0.947  0.836  0.888    6  21 107 730
+0.45  0.955  0.820  0.882    5  23 105 731
+0.50  0.971  0.797  0.876    3  26 102 733
+0.55  0.989  0.734  0.843    1  34  94 735
+0.60  1.000  0.703  0.826    0  38  90 736
+0.65  1.000  0.664  0.798    0  43  85 736
+0.70  1.000  0.648  0.787    0  45  83 736
+0.75  1.000  0.633  0.775    0  47  81 736
+0.80  1.000  0.617  0.763    0  49  79 736
+0.85  1.000  0.602  0.751    0  51  77 736
+0.90  1.000  0.586  0.739    0  53  75 736
+0.95  1.000  0.477  0.646    0  67  61 736
+
+[DONE] Best F1 for class1 = 0.932 at threshold=0.25
+Tip) FN(놓침)을 더 줄이고 싶으면 threshold를 더 낮추고, FP(오경보)를 줄이고 싶으면 더 올려.
+liuk2@liu-k2:~/デスクトップ/logistic regression$ 
+
+
+
